@@ -5,7 +5,7 @@ import { startDB } from "./src/config/db.js";
 import { taskRouter } from "./src/routes/task.routes.js";
 
 const app = express();
-const PORT = process.env.PORT ?? 3001;
+const PORT = parseInt(process.env.PORT, 10) || 3001;
 
 app.use(cors());
 app.use(express.json());

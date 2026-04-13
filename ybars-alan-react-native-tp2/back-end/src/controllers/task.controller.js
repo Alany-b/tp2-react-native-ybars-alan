@@ -12,6 +12,7 @@ export const getAllTasks= async(req, res)=> {
 export const createTask = async(req, res) => {
     try {
         const { title, description } = req.body
+        console.log("Hola")
         const newTask = new TaskModel({ title, description })
         await newTask.save()
         return res.json(newTask)
