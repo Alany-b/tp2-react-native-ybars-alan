@@ -29,34 +29,51 @@ function Home() {
   const editingTask = getEditingTask();
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="min-h-screen bg-gradient-to-br from-blue-100 via-blue-300 to-indigo-600 text-gray-800">
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-        <header className="mb-8 rounded-3xl border border-slate-800 bg-slate-900/80 p-8 shadow-xl shadow-slate-950/30">
-          <h1 className="text-4xl font-semibold text-emerald-300">Gestor de Tareas</h1>
-          <p className="mt-3 max-w-2xl text-slate-400">
-            Usa este panel para crear, editar y borrar tareas conectadas al servidor.
+
+        {/* HEADER */}
+        <header className="mb-8 rounded-3xl border border-blue-200 bg-white/80 backdrop-blur-md p-8 shadow-2xl">
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-indigo-800 bg-clip-text text-transparent">
+            📋 Gestor de Tareas
+          </h1>
+          <p className="mt-3 max-w-2xl text-gray-600">
+            Administra tus tareas de forma simple, rápida y moderna.
           </p>
         </header>
 
+        {/* CONTENIDO */}
         <section className="grid gap-8 lg:grid-cols-[1.4fr_1fr]">
-          <div>
+
+          {/* FORM */}
+          <div className="bg-white/80 backdrop-blur-md border border-blue-200 rounded-3xl p-6 shadow-xl">
             <TaskForm
               onSubmit={handleFormSubmit}
               initialData={editingTask}
               isLoading={loading}
               message={message}
             />
+
             {editingId && (
               <button
                 onClick={cancelEdit}
-                className="mt-4 w-full rounded-3xl border border-slate-600 bg-slate-950 px-6 py-3 text-sm font-semibold text-slate-300 transition hover:border-slate-500 hover:text-white"
+                className="mt-4 w-full rounded-2xl bg-gradient-to-r from-blue-500 to-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-md hover:scale-105 hover:shadow-lg transition-all duration-300"
               >
-                Cancelar edición
+                ❌ Cancelar edición
               </button>
             )}
           </div>
 
-          <TaskList tasks={tasks} onEdit={handleEdit} onDelete={handleDelete} isLoading={loading} />
+          {/* LISTA */}
+          <div className="bg-white/80 backdrop-blur-md border border-blue-200 rounded-3xl p-6 shadow-xl">
+            <TaskList
+              tasks={tasks}
+              onEdit={handleEdit}
+              onDelete={handleDelete}
+              isLoading={loading}
+            />
+          </div>
+
         </section>
       </div>
     </div>
